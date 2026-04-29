@@ -30,14 +30,16 @@ export default function AdminProducts() {
   const handleDelete = async (id: string) => {
     if (!confirm('¿Estás seguro de eliminar este producto?')) return;
     
-    const promise = supabase.from('products').delete().eq('id', id);
+    const deleteProduct = async () => {
+      const { error } = await supabase.from('products').delete().eq('id', id);
+      if (error) throw error;
+      await fetchProducts();
+      return true;
+    };
     
-    toast.promise(promise, {
+    toast.promise(deleteProduct(), {
       loading: 'Eliminando producto...',
-      success: () => {
-        fetchProducts();
-        return 'Producto eliminado correctamente';
-      },
+      success: 'Producto eliminado correctamente',
       error: 'Error al eliminar el producto'
     });
   };
