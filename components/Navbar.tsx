@@ -52,15 +52,20 @@ export default function Navbar() {
             )}
           </AnimatePresence>
 
-          <button 
-            onClick={() => setIsSearchOpen(!isSearchOpen)}
+          <button
+            onClick={() => {
+              if (isSearchOpen) {
+                setSearchQuery('');
+              }
+              setIsSearchOpen(!isSearchOpen);
+            }}
             className="w-10 h-10 shrink-0 rounded-full bg-black text-white flex items-center justify-center hover:scale-110 transition-transform shadow-xl"
           >
             {isSearchOpen ? <X size={18} /> : <Search size={18} />}
           </button>
 
           {!isSearchOpen && (
-            <button 
+            <button
               onClick={() => setIsCartOpen(true)}
               className="w-10 h-10 shrink-0 rounded-full bg-black text-white flex items-center justify-center hover:scale-110 transition-transform relative shadow-xl"
             >
