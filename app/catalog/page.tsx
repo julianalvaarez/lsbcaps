@@ -41,7 +41,7 @@ export default function CatalogPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#fafafa] relative overflow-hidden">
+    <div className="min-h-screen bg-[#fafafa] relative overflow-x-hidden">
       <div className="absolute top-0 left-0 w-full h-full pointer-events-none opacity-[0.03]">
         <div className="absolute top-[-10%] left-[-10%] w-[80%] md:w-[40%] h-[40%] bg-black rounded-full blur-[120px]" />
         <div className="absolute bottom-[-10%] right-[-10%] w-[80%] md:w-[40%] h-[40%] bg-black rounded-full blur-[120px]" />
@@ -49,7 +49,7 @@ export default function CatalogPage() {
 
       <div className="pt-24 md:pt-32 pb-20 relative z-10">
         <section className="max-w-7xl mx-auto px-4 md:px-6">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-col md:flex-row justify-between items-start md:items-end gap-10 mb-12 md:mb-20"
@@ -59,15 +59,14 @@ export default function CatalogPage() {
               <h2 className="text-5xl md:text-8xl font-black tracking-tighter uppercase leading-[0.8]">
                 Store <br className="hidden md:block" /> <span className="text-neutral-200">Catalog</span>
               </h2>
-              
+
               <div className="flex gap-6 md:gap-8 border-b border-neutral-200 pb-1 pt-4 overflow-x-auto no-scrollbar">
                 {['Todos', 'Envío Inmediato', 'Por Encargo'].map((cat) => (
                   <button
                     key={cat}
                     onClick={() => setCategoryFilter(cat)}
-                    className={`relative pb-4 text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] whitespace-nowrap transition-all ${
-                      categoryFilter === cat ? 'text-black' : 'text-neutral-300 hover:text-neutral-500'
-                    }`}
+                    className={`relative pb-4 text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] whitespace-nowrap transition-all ${categoryFilter === cat ? 'text-black' : 'text-neutral-300 hover:text-neutral-500'
+                      }`}
                   >
                     {cat}
                     {categoryFilter === cat && (
@@ -84,7 +83,7 @@ export default function CatalogPage() {
                 Filtrar por marca
               </div>
               <div className="relative group w-full md:min-w-[240px]">
-                <select 
+                <select
                   value={brandFilter}
                   onChange={(e) => setBrandFilter(e.target.value)}
                   className="w-full appearance-none bg-white border border-neutral-100 px-6 py-4 rounded-2xl text-[10px] md:text-xs font-black uppercase tracking-widest focus:outline-none focus:ring-4 focus:ring-black/5 transition-all cursor-pointer shadow-sm"
@@ -111,7 +110,7 @@ export default function CatalogPage() {
               ))}
             </div>
           ) : (
-            <motion.div 
+            <motion.div
               layout
               className="grid grid-cols-2 md:grid-cols-4 gap-x-4 md:gap-x-8 gap-y-10 md:gap-y-16"
             >
@@ -138,7 +137,7 @@ export default function CatalogPage() {
           )}
         </section>
       </div>
-      
+
       <style jsx>{`
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

@@ -27,7 +27,8 @@ export default function ProductCard({ id, name, brand, price, image, category }:
     <motion.div
       layout
       initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
       exit={{ opacity: 0, scale: 0.9 }}
       className="group bg-white p-3 md:p-4 rounded-[1.5rem] md:rounded-[2rem] border border-neutral-50 shadow-sm transition-all hover:shadow-md hover:-translate-y-1"
     >
