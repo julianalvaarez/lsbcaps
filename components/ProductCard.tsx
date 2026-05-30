@@ -47,13 +47,13 @@ export default function ProductCard({ id, name, brand, price, image, category }:
             <img
               src={image}
               alt={name}
-              className="w-full h-full object-contain p-2 transition-transform duration-700 group-hover:scale-110"
+              className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110"
               loading="lazy"
             />
           )}
 
           {category && (
-            <div className="absolute top-2 left-2 md:top-3 md:left-3 px-3 py-1 md:px-4 md:py-1.5 bg-white/90 backdrop-blur-md rounded-full text-[8px] md:text-[10px] font-black uppercase tracking-widest text-black shadow-sm">
+            <div className="absolute top-2 left-2 md:top-3 md:left-3 px-3 py-1 md:px-4 md:py-1.5 bg-white/90 backdrop-blur-md rounded-full text-[8px] md:text-[10px] font-black opacity-80 uppercase tracking-widest text-black shadow-sm">
               {category}
             </div>
           )}
