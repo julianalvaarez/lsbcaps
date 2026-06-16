@@ -17,9 +17,6 @@ interface CartStore {
   removeItem: (id: string, size: string) => void;
   updateQuantity: (id: string, size: string, quantity: number) => void;
   clearCart: () => void;
-  total: () => number;
-  searchQuery: string;
-  setSearchQuery: (query: string) => void;
 }
 
 export const useCart = create<CartStore>()(
@@ -51,21 +48,22 @@ export const useCart = create<CartStore>()(
       updateQuantity: (id, size, quantity) => {
         set({
           items: get().items.map((i) =>
-            i.id === id && i.size === size 
-              ? { ...i, quantity: Math.min(Math.max(1, quantity), i.maxStock ?? 999) } 
+            i.id === id && i.size === size
+              ? { ...i, quantity: Math.min(Math.max(1, quantity), i.maxStock ?? 999) }
               : i
           ),
         });
       },
       clearCart: () => set({ items: [] }),
-      total: () => {
-        return get().items.reduce((acc, item) => acc + item.price * item.quantity, 0);
-      },
-      searchQuery: '',
-      setSearchQuery: (query) => set({ searchQuery: query }),
     }),
     {
       name: 'cart-storage',
     }
   )
 );
+
+export const useCartTotal = () =>
+  useCart((state) => state.items.reduce((acc, item) => acc + item.price * item.quantity, 0));
+
+export const useCartItemCount = () =>
+  useCart((state) => state.items.reduce((acc, item) => acc + item.quantity, 0));

@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import NavbarWrapper from "@/components/NavbarWrapper";
+import dynamic from 'next/dynamic';
 import { Toaster } from 'sonner';
+
+const NavbarWrapper = dynamic(() => import('@/components/NavbarWrapper'));
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "LSB CAPS | Gorras Premium en Wilde, Avellaneda",
+  title: {
+    default: "LSB CAPS | Gorras Premium en Wilde, Avellaneda",
+    template: "%s | LSB CAPS",
+  },
   description: "La mejor selección de gorras premium en Wilde, Avellaneda. Envíos inmediatos y por encargo. Streetwear de alta calidad en Argentina.",
   keywords: [
-    "gorras", "gorras premium", "lsb caps", "gorras wilde", "gorras avellaneda", 
+    "gorras", "gorras premium", "lsb caps", "gorras wilde", "gorras avellaneda",
     "gorras argentina", "streetwear argentina", "new era argentina", "gorras importadas",
     "comprar gorras wilde", "tienda de gorras", "lsb wilde", "gorras por encargo"
   ],
@@ -29,7 +34,7 @@ export const metadata: Metadata = {
     siteName: "LSB CAPS",
     images: [
       {
-        url: "/lsbcaps.jpg",
+        url: "https://lsbcaps.com.ar/lsbcaps.jpg",
         width: 1200,
         height: 630,
         alt: "LSB CAPS Logo",
@@ -42,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "LSB CAPS | Gorras Premium",
     description: "La mejor selección de gorras en Wilde, Avellaneda.",
-    images: ["/lsbcaps.jpg"],
+    images: ["https://lsbcaps.com.ar/lsbcaps.jpg"],
   },
   robots: {
     index: true,
@@ -58,9 +63,12 @@ export default function RootLayout({
   return (
     <html lang="es" className="scroll-smooth">
       <body className={`${inter.className} antialiased selection:bg-black selection:text-white`}>
+        <a href="#main-content" className="skip-link">
+          Saltar al contenido principal
+        </a>
         <Toaster position="top-center" expand={false} richColors />
         <NavbarWrapper />
-        <main>
+        <main id="main-content">
           {children}
         </main>
       </body>

@@ -1,22 +1,51 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import { ShoppingBag, Search, X } from 'lucide-react';
-import { useCart } from '@/lib/store';
+import { useCartItemCount } from '@/lib/store';
+import { useSearch } from '@/lib/search';
 import { motion, AnimatePresence } from 'framer-motion';
 import CartDrawer from './CartDrawer';
 import Link from 'next/link';
 
 export default function Navbar() {
-  const { items, searchQuery, setSearchQuery } = useCart();
-  const itemCount = items.reduce((acc, item) => acc + item.quantity, 0);
+  const itemCount = useCartItemCount();
+  const { searchQuery, setSearchQuery } = useSearch();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const cartButtonRef = useRef<HTMLButtonElement>(null);
+
+  const handleSearchToggle = useCallback(() => {
+    if (isSearchOpen) {
+      setSearchQuery('');
+    }
+    setIsSearchOpen(!isSearchOpen);
+  }, [isSearchOpen, setSearchQuery]);
+
+  const handleCartOpen = useCallback(() => {
+    setIsCartOpen(true);
+  }, []);
+
+  const handleCartClose = useCallback(() => {
+    setIsCartOpen(false);
+    cartButtonRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isCartOpen) {
+        handleCartClose();
+      }
+    };
+    if (isCartOpen) {
+      document.addEventListener('keydown', handleKeyDown);
+      return () => document.removeEventListener('keydown', handleKeyDown);
+    }
+  }, [isCartOpen, handleCartClose]);
 
   return (
-    <nav className="fixed top-0 w-full z-50 px-4 md:px-6 py-4 md:py-6 pointer-events-none">
+    <nav className="fixed top-0 w-full z-50 px-4 md:px-6 py-4 md:py-6 pointer-events-none" role="navigation" aria-label="Navegación principal">
       <div className="max-w-7xl mx-auto flex items-center justify-between pointer-events-auto">
-        {/* Logo - Hide on mobile if search is open to save space */}
         <AnimatePresence>
           {!isSearchOpen && (
             <motion.div
@@ -40,38 +69,39 @@ export default function Navbar() {
                 exit={{ width: 0, opacity: 0 }}
                 className="relative overflow-hidden ml-2"
               >
+                <label htmlFor="search-input" className="sr-only">Buscar gorra</label>
                 <input
+                  id="search-input"
                   autoFocus
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Buscar gorra..."
-                  className="w-full bg-white border border-neutral-200 text-black px-4 py-2 rounded-full text-xs outline-none focus:ring-2 focus:ring-black/10 transition-all placeholder:text-neutral-400 shadow-xl"
+                  className="w-full bg-white border border-neutral-200 text-black px-4 py-2 rounded-full text-xs outline-none focus:ring-2 focus:ring-black/10 transition-all placeholder:text-neutral-500 shadow-xl"
                 />
               </motion.div>
             )}
           </AnimatePresence>
 
           <button
-            onClick={() => {
-              if (isSearchOpen) {
-                setSearchQuery('');
-              }
-              setIsSearchOpen(!isSearchOpen);
-            }}
+            onClick={handleSearchToggle}
             className="w-10 h-10 shrink-0 rounded-full bg-black text-white flex items-center justify-center hover:scale-110 transition-transform shadow-xl"
+            aria-label={isSearchOpen ? 'Cerrar búsqueda' : 'Abrir búsqueda'}
+            aria-expanded={isSearchOpen}
           >
-            {isSearchOpen ? <X size={18} /> : <Search size={18} />}
+            {isSearchOpen ? <X size={18} aria-hidden="true" /> : <Search size={18} aria-hidden="true" />}
           </button>
 
           {!isSearchOpen && (
             <button
-              onClick={() => setIsCartOpen(true)}
+              ref={cartButtonRef}
+              onClick={handleCartOpen}
               className="w-10 h-10 shrink-0 rounded-full bg-black text-white flex items-center justify-center hover:scale-110 transition-transform relative shadow-xl"
+              aria-label={`Abrir carrito de compras${itemCount > 0 ? `, ${itemCount} artículos` : ''}`}
             >
-              <ShoppingBag size={18} />
+              <ShoppingBag size={18} aria-hidden="true" />
               {itemCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-white text-black text-[10px] w-4 h-4 flex items-center justify-center rounded-full font-black">
+                <span className="absolute -top-1 -right-1 bg-white text-black text-[10px] w-4 h-4 flex items-center justify-center rounded-full font-black" aria-hidden="true">
                   {itemCount}
                 </span>
               )}
@@ -80,7 +110,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
+      <CartDrawer isOpen={isCartOpen} onClose={handleCartClose} />
     </nav>
   );
 }

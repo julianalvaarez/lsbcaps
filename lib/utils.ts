@@ -11,3 +11,12 @@ export function formatPrice(price: number) {
     currency: 'ARS',
   }).format(price);
 }
+
+export function isVideoUrl(url: string): boolean {
+  if (!url) return false;
+  return (
+    url.toLowerCase().match(/\.(mp4|webm|ogg|mov)(\?.*)?$/i) !== null ||
+    url.toLowerCase().includes('video') ||
+    url.toLowerCase().includes('/v/')
+  );
+}
