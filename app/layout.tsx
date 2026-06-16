@@ -30,11 +30,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: "LSB CAPS | Gorras Premium",
     description: "Tienda exclusiva de gorras en Wilde, Avellaneda. Calidad premium y envíos a todo el país.",
-    url: "https://lsbcaps.com.ar",
+    url: "https://lsbcaps.vercel.app",
     siteName: "LSB CAPS",
     images: [
       {
-        url: "https://lsbcaps.com.ar/lsbcaps.jpg",
+        url: "https://lsbcaps.vercel.app/lsbcaps.jpg",
         width: 1200,
         height: 630,
         alt: "LSB CAPS Logo",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "LSB CAPS | Gorras Premium",
     description: "La mejor selección de gorras en Wilde, Avellaneda.",
-    images: ["https://lsbcaps.com.ar/lsbcaps.jpg"],
+    images: ["https://lsbcaps.vercel.app/lsbcaps.jpg"],
   },
   robots: {
     index: true,
@@ -63,9 +63,6 @@ export default function RootLayout({
   return (
     <html lang="es" className="scroll-smooth">
       <body className={`${inter.className} antialiased selection:bg-black selection:text-white`}>
-        <a href="#main-content" className="skip-link">
-          Saltar al contenido principal
-        </a>
         <Toaster position="top-center" expand={false} richColors />
         <NavbarWrapper />
         <main id="main-content">

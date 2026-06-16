@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/admin/'],
       },
     ],
-    sitemap: 'https://lsbcaps.com.ar/sitemap.xml',
+    sitemap: 'https://lsbcaps.vercel.app/sitemap.xml',
   };
 }

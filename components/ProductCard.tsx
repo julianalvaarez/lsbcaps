@@ -22,7 +22,7 @@ const ProductCard = React.memo(function ProductCard({ id, name, brand, price, im
       layout
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
+      viewport={{ once: true, margin: "0px" }}
       exit={{ opacity: 0, scale: 0.9 }}
       className="group bg-white p-3 md:p-4 rounded-[1.5rem] md:rounded-[2rem] border border-neutral-50 shadow-sm transition-all hover:shadow-md hover:-translate-y-1"
     >
@@ -34,7 +34,7 @@ const ProductCard = React.memo(function ProductCard({ id, name, brand, price, im
               loop
               muted
               playsInline
-              preload="none"
+              autoPlay
               className="w-full h-full object-contain p-2"
               aria-label={`Video de ${name}`}
             />

@@ -13,7 +13,16 @@ export default function Navbar() {
   const { searchQuery, setSearchQuery } = useSearch();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const cartButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const handleSearchToggle = useCallback(() => {
     if (isSearchOpen) {
@@ -44,7 +53,8 @@ export default function Navbar() {
   }, [isCartOpen, handleCartClose]);
 
   return (
-    <nav className="fixed top-0 w-full z-50 px-4 md:px-6 py-4 md:py-6 pointer-events-none" role="navigation" aria-label="Navegación principal">
+    <nav className={`fixed top-0 w-full z-50 px-4 md:px-6 py-4 md:py-6 transition-all duration-300 ${scrolled ? 'bg-white/80 backdrop-blur-lg border-b border-neutral-100 py-3 md:py-4 shadow-sm' : 'bg-transparent pointer-events-none'
+      }`} role="navigation" aria-label="Navegación principal">
       <div className="max-w-7xl mx-auto flex items-center justify-between pointer-events-auto">
         <AnimatePresence>
           {!isSearchOpen && (

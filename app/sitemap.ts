@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .eq('is_active', true);
 
   const productUrls = (products || []).map((product) => ({
-    url: `https://lsbcaps.com.ar/product/${product.id}`,
+    url: `https://lsbcaps.vercel.app/product/${product.id}`,
     lastModified: new Date(product.updated_at),
     changeFrequency: 'weekly' as const,
     priority: 0.8,
@@ -21,13 +21,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     {
-      url: 'https://lsbcaps.com.ar',
+      url: 'https://lsbcaps.vercel.app',
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 1,
     },
     {
-      url: 'https://lsbcaps.com.ar/catalog',
+      url: 'https://lsbcaps.vercel.app/catalog',
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 0.9,
